@@ -97,7 +97,8 @@ func _build_collision_and_rays() -> void:
 	cap.radius = 0.36
 	cap.height = 1.45
 	col.shape = cap
-	col.position = Vector3(0.0, 0.78, 0.0)
+	# Bottom of capsule sits at local Y = 0.0 (0.725 - 1.45/2 = 0.0) so move_and_slide matches ground Y
+	col.position = Vector3(0.0, 0.725, 0.0)
 	add_child(col)
 
 	_ray_front = RayCast3D.new()
@@ -341,7 +342,7 @@ func _build_camera_and_hands() -> void:
 	_cam_rig.name = "CameraRig"
 	var cam := Camera3D.new()
 	cam.name = "Camera3D"
-	cam.near = 0.08
+	cam.near = 0.15
 	cam.far = SettingsManager.get_render_distance()
 	cam.current = true
 	_cam_rig.add_child(cam)
@@ -530,12 +531,12 @@ func _physics_process(delta: float) -> void:
 			global_position = clamped["pos"]
 			physics.forward_speed *= 0.85
 
-	# Hard anti-tunneling ground floor safety: never allow bicycle below terrain surface
+	# Hard anti-tunneling ground floor safety: only recover if truly below terrain surface
 	_ray_safety.force_raycast_update()
 	if _ray_safety.is_colliding():
 		var g_y := _ray_safety.get_collision_point().y
-		if global_position.y < g_y + 0.01:
-			global_position.y = g_y + 0.03
+		if global_position.y < g_y - 0.18:
+			global_position.y = g_y + 0.02
 			if velocity.y < 0.0:
 				velocity.y = 0.0
 

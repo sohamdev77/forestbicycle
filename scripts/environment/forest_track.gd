@@ -95,10 +95,10 @@ func _configure_meshes(node: Node) -> void:
 	if node is MeshInstance3D:
 		var mi := node as MeshInstance3D
 		var lower := mi.name.to_lower()
-		# Selective collision on ground, road, rocks, cliffs, fences, logs, mud piles, and tree trunks (exclude dense foliage/grass)
+		# Selective collision on ground, road, rocks, cliffs, fences, logs, and mud piles (exclude dense trees/foliage/grass)
 		var is_road := lower.contains("dirt_road") or lower.contains("cobblestone") or lower.contains("gravel")
 		var is_ground := lower.contains("ground_dirt") or lower.contains("terrain_far")
-		var is_solid_obstacle := lower.contains("sloped_rock") or lower.contains("tall_cliff") or lower.contains("broken_rocks") or lower.contains("fence") or lower.contains("wood_log") or lower.contains("mud_pile") or lower.contains("trunk")
+		var is_solid_obstacle := lower.contains("sloped_rock") or lower.contains("tall_cliff") or lower.contains("broken_rocks") or lower.contains("fence") or lower.contains("wood_log") or lower.contains("mud_pile")
 
 		if is_road or is_ground or is_solid_obstacle:
 			var valid_trimesh := true
@@ -241,8 +241,8 @@ func clamp_to_road_corridor(world_pos: Vector3) -> Dictionary:
 	var off_xz := Vector2(world_pos.x - center.x, world_pos.z - center.z).normalized() * ROAD_CORRIDOR_HALF_WIDTH
 	var candidate := Vector3(center.x + off_xz.x, world_pos.y, center.z + off_xz.y)
 	var snapped := snap_to_road_surface(candidate, center.y)
-	var safe_y := maxf(world_pos.y, snapped.y + 0.04)
-	if absf(safe_y - snapped.y) > 1.5:
-		safe_y = snapped.y + 0.04
+	var safe_y := world_pos.y
+	if safe_y < snapped.y - 0.12:
+		safe_y = snapped.y + 0.02
 	return {"clamped": true, "pos": Vector3(candidate.x, safe_y, candidate.z)}
 
