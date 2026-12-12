@@ -119,7 +119,7 @@ func _create_arch(track: ForestTrack, dist_m: float, gate_name: String, is_finis
 
 	var area := Area3D.new()
 	area.collision_layer = 0
-	area.collision_mask = 1
+	area.collision_mask = 4
 	area.monitoring = true
 	area.monitorable = false
 	var col := CollisionShape3D.new()

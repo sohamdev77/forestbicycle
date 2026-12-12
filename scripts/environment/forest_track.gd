@@ -4,55 +4,55 @@ extends Node3D
 
 # Extracted centerline waypoints along forest.glb's Dirt_Road_0 (from start crest down to finish valley)
 const ROAD_WAYPOINTS: Array[Vector3] = [
-	Vector3(-22.39, 172.76, 72.97),
-	Vector3(-10.30, 173.07, 65.51),
-	Vector3(1.60, 173.22, 57.37),
-	Vector3(14.03, 173.23, 49.49),
-	Vector3(24.10, 173.14, 43.67),
-	Vector3(33.60, 173.24, 39.57),
-	Vector3(41.81, 173.10, 38.84),
-	Vector3(54.47, 172.35, 38.82),
-	Vector3(68.95, 170.39, 39.82),
-	Vector3(82.28, 168.50, 40.55),
-	Vector3(89.25, 167.94, 39.70),
-	Vector3(92.81, 166.91, 33.02),
-	Vector3(93.12, 165.74, 24.95),
-	Vector3(90.82, 164.39, 16.68),
-	Vector3(87.13, 163.17, 9.89),
-	Vector3(80.20, 161.25, 0.13),
-	Vector3(71.55, 158.85, -11.35),
-	Vector3(67.50, 156.95, -19.67),
-	Vector3(63.97, 154.83, -29.02),
-	Vector3(59.84, 153.32, -38.29),
-	Vector3(53.11, 152.11, -41.16),
-	Vector3(45.13, 150.92, -39.90),
-	Vector3(37.66, 149.84, -36.80),
-	Vector3(31.11, 148.83, -32.39),
-	Vector3(25.51, 147.80, -26.10),
-	Vector3(16.87, 146.43, -15.18),
-	Vector3(11.08, 146.31, -9.77),
-	Vector3(3.43, 146.09, -10.05),
-	Vector3(-3.45, 145.52, -13.71),
-	Vector3(-9.01, 144.64, -19.52),
-	Vector3(-13.55, 143.66, -26.64),
-	Vector3(-19.39, 142.18, -38.58),
-	Vector3(-22.78, 141.20, -47.08),
-	Vector3(-27.26, 140.12, -56.51),
-	Vector3(-32.31, 139.23, -62.49),
-	Vector3(-39.05, 138.22, -67.08),
-	Vector3(-46.45, 137.21, -70.52),
-	Vector3(-58.26, 135.83, -74.32),
-	Vector3(-66.30, 135.06, -75.05),
-	Vector3(-74.14, 134.40, -74.39),
-	Vector3(-88.28, 133.43, -71.70),
-	Vector3(-97.43, 132.98, -68.31),
-	Vector3(-106.75, 132.74, -63.19),
-	Vector3(-113.69, 132.66, -57.61),
-	Vector3(-120.73, 132.79, -49.98),
-	Vector3(-126.64, 133.09, -41.30),
+	Vector3(-22.84, 172.76, 72.24),
+	Vector3(-12.21, 173.05, 62.58),
+	Vector3(1.44, 173.22, 57.13),
+	Vector3(12.21, 173.22, 46.50),
+	Vector3(23.05, 173.14, 41.60),
+	Vector3(34.03, 173.25, 41.15),
+	Vector3(41.88, 173.15, 40.65),
+	Vector3(54.41, 172.37, 40.40),
+	Vector3(68.84, 170.48, 41.66),
+	Vector3(82.27, 168.39, 39.60),
+	Vector3(87.21, 167.52, 36.85),
+	Vector3(89.99, 166.75, 32.28),
+	Vector3(90.75, 165.66, 25.24),
+	Vector3(89.02, 164.36, 17.40),
+	Vector3(85.77, 163.23, 10.76),
+	Vector3(78.92, 161.31, 1.07),
+	Vector3(71.43, 158.82, -11.27),
+	Vector3(68.69, 156.98, -20.18),
+	Vector3(65.13, 154.97, -29.50),
+	Vector3(58.02, 153.06, -36.67),
+	Vector3(52.85, 152.07, -38.76),
+	Vector3(45.68, 150.91, -37.96),
+	Vector3(38.45, 149.79, -35.33),
+	Vector3(32.36, 148.77, -30.97),
+	Vector3(27.01, 147.89, -24.86),
+	Vector3(17.51, 146.50, -14.61),
+	Vector3(10.12, 146.07, -12.30),
+	Vector3(4.09, 145.83, -12.49),
+	Vector3(-2.02, 145.33, -15.59),
+	Vector3(-7.25, 144.55, -20.89),
+	Vector3(-11.81, 143.64, -27.59),
+	Vector3(-17.80, 142.24, -39.30),
+	Vector3(-21.90, 141.26, -47.47),
+	Vector3(-28.32, 140.02, -55.85),
+	Vector3(-33.71, 139.08, -60.93),
+	Vector3(-40.19, 138.05, -65.07),
+	Vector3(-47.28, 137.04, -68.32),
+	Vector3(-58.95, 135.61, -71.31),
+	Vector3(-66.31, 134.94, -71.97),
+	Vector3(-73.72, 134.32, -71.63),
+	Vector3(-87.56, 133.26, -68.93),
+	Vector3(-96.25, 132.83, -65.75),
+	Vector3(-105.26, 132.59, -60.93),
+	Vector3(-111.94, 132.53, -55.76),
+	Vector3(-118.88, 132.69, -48.51),
+	Vector3(-124.89, 133.03, -40.11),
 ]
 
-const ROAD_CORRIDOR_HALF_WIDTH := 6.8
+const ROAD_CORRIDOR_HALF_WIDTH := 2.85
 
 var _cumulative_dist: Array[float] = []
 var _total_length: float = 0.0
@@ -95,10 +95,10 @@ func _configure_meshes(node: Node) -> void:
 	if node is MeshInstance3D:
 		var mi := node as MeshInstance3D
 		var lower := mi.name.to_lower()
-		# Selective collision ONLY on ground, road, rocks, cliffs, fences, and logs (never foliage/leaves/grass!)
+		# Selective collision on ground, road, rocks, cliffs, fences, logs, mud piles, and tree trunks (exclude dense foliage/grass)
 		var is_road := lower.contains("dirt_road") or lower.contains("cobblestone") or lower.contains("gravel")
 		var is_ground := lower.contains("ground_dirt") or lower.contains("terrain_far")
-		var is_solid_obstacle := lower.contains("sloped_rock") or lower.contains("tall_cliff") or lower.contains("broken_rocks") or lower.contains("fence") or lower.contains("wood_log")
+		var is_solid_obstacle := lower.contains("sloped_rock") or lower.contains("tall_cliff") or lower.contains("broken_rocks") or lower.contains("fence") or lower.contains("wood_log") or lower.contains("mud_pile") or lower.contains("trunk")
 
 		if is_road or is_ground or is_solid_obstacle:
 			var valid_trimesh := true
@@ -117,17 +117,25 @@ func _configure_meshes(node: Node) -> void:
 				mi.create_trimesh_collision()
 			else:
 				print("[ForestTrack] Skipped invalid trimesh on: ", mi.name)
-			# Rename StaticBody3D child so bicycle surface classifier reads exact surface type
+			# Enable backface collision, set physics layer (1=ground/road, 2=solid obstacles), and classify surface
 			for c in mi.get_children():
 				if c is StaticBody3D:
-					if lower.contains("cobble"):
-						c.name = "Surface_Cobble"
-					elif lower.contains("gravel"):
-						c.name = "Surface_Gravel"
-					elif lower.contains("terrain_far"):
-						c.name = "Surface_Grass"
+					var sb := c as StaticBody3D
+					if is_road or is_ground:
+						sb.collision_layer = 1
 					else:
-						c.name = "Surface_Dirt"
+						sb.collision_layer = 2
+					for sc in sb.get_children():
+						if sc is CollisionShape3D and sc.shape is ConcavePolygonShape3D:
+							(sc.shape as ConcavePolygonShape3D).backface_collision = true
+					if lower.contains("cobble"):
+						sb.name = "Surface_Cobble"
+					elif lower.contains("gravel"):
+						sb.name = "Surface_Gravel"
+					elif lower.contains("terrain_far"):
+						sb.name = "Surface_Grass"
+					else:
+						sb.name = "Surface_Dirt"
 
 		# Mobile shadow optimization: only trunks, rocks, fences, and terrain cast shadows
 		if lower.contains("trunk") or lower.contains("cliff") or lower.contains("rock") or lower.contains("fence") or lower.contains("log") or lower.contains("tree_atlas"):
@@ -231,6 +239,10 @@ func clamp_to_road_corridor(world_pos: Vector3) -> Dictionary:
 		return {"clamped": false, "pos": world_pos}
 	var center: Vector3 = info["closest_center"]
 	var off_xz := Vector2(world_pos.x - center.x, world_pos.z - center.z).normalized() * ROAD_CORRIDOR_HALF_WIDTH
-	var new_pos := Vector3(center.x + off_xz.x, world_pos.y, center.z + off_xz.y)
-	return {"clamped": true, "pos": new_pos}
+	var candidate := Vector3(center.x + off_xz.x, world_pos.y, center.z + off_xz.y)
+	var snapped := snap_to_road_surface(candidate, center.y)
+	var safe_y := maxf(world_pos.y, snapped.y + 0.04)
+	if absf(safe_y - snapped.y) > 1.5:
+		safe_y = snapped.y + 0.04
+	return {"clamped": true, "pos": Vector3(candidate.x, safe_y, candidate.z)}
 

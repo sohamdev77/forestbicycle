@@ -548,6 +548,9 @@ func _process(delta: float) -> void:
 		if _notice_timer <= 0.0:
 			_notice_lbl.visible = false
 
+	if race_manager.state != RaceManager.State.COUNTDOWN and _countdown_lbl.text != "GO!":
+		_countdown_lbl.visible = false
+
 
 func _on_coins_changed(collected: int, total: int, required: int) -> void:
 	_coin_lbl.text = "COINS: %d / %d  (Min %d)" % [collected, total, required]

@@ -31,6 +31,7 @@ var _cam_rig: BicycleCamera
 
 var _ray_front: RayCast3D
 var _ray_rear: RayCast3D
+var _ray_safety: RayCast3D
 
 var _wheel_spin_angle: float = 0.0
 var _terrain_pitch: float = 0.0
@@ -85,27 +86,40 @@ func reset_for_race(spawn_transform: Transform3D) -> void:
 
 
 func _build_collision_and_rays() -> void:
+	floor_max_angle = deg_to_rad(55.0)
+	floor_snap_length = 0.35
+	safe_margin = 0.04
+	collision_layer = 4
+	collision_mask = 3 # Ground/Road (1) + Obstacles/Walls/Trunks (2)
+
 	var col := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
-	cap.radius = 0.34
+	cap.radius = 0.36
 	cap.height = 1.45
 	col.shape = cap
 	col.position = Vector3(0.0, 0.78, 0.0)
 	add_child(col)
 
 	_ray_front = RayCast3D.new()
-	_ray_front.position = Vector3(0.0, 0.85, -0.51)
-	_ray_front.target_position = Vector3(0.0, -1.45, 0.0)
-	_ray_front.collision_mask = 1
+	_ray_front.position = Vector3(0.0, 1.25, -0.51)
+	_ray_front.target_position = Vector3(0.0, -2.10, 0.0)
+	_ray_front.collision_mask = 1 # Ground/Road only
 	_ray_front.enabled = true
 	add_child(_ray_front)
 
 	_ray_rear = RayCast3D.new()
-	_ray_rear.position = Vector3(0.0, 0.85, 0.60)
-	_ray_rear.target_position = Vector3(0.0, -1.45, 0.0)
-	_ray_rear.collision_mask = 1
+	_ray_rear.position = Vector3(0.0, 1.25, 0.60)
+	_ray_rear.target_position = Vector3(0.0, -2.10, 0.0)
+	_ray_rear.collision_mask = 1 # Ground/Road only
 	_ray_rear.enabled = true
 	add_child(_ray_rear)
+
+	_ray_safety = RayCast3D.new()
+	_ray_safety.position = Vector3(0.0, 2.2, 0.0)
+	_ray_safety.target_position = Vector3(0.0, -6.0, 0.0)
+	_ray_safety.collision_mask = 1 # Ground/Road only
+	_ray_safety.enabled = true
+	add_child(_ray_safety)
 
 
 func _build_bicycle_visuals() -> void:
@@ -515,6 +529,15 @@ func _physics_process(delta: float) -> void:
 		if bool(clamped.get("clamped", false)):
 			global_position = clamped["pos"]
 			physics.forward_speed *= 0.85
+
+	# Hard anti-tunneling ground floor safety: never allow bicycle below terrain surface
+	_ray_safety.force_raycast_update()
+	if _ray_safety.is_colliding():
+		var g_y := _ray_safety.get_collision_point().y
+		if global_position.y < g_y + 0.01:
+			global_position.y = g_y + 0.03
+			if velocity.y < 0.0:
+				velocity.y = 0.0
 
 	# Collision check
 	if get_slide_collision_count() > 0:

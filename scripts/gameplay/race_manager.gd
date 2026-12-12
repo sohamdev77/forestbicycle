@@ -14,6 +14,7 @@ var elapsed_time: float = 0.0
 var _speed_sum: float = 0.0
 var _speed_samples: int = 0
 var _last_warning_ms: int = 0
+var _countdown_id: int = 0
 
 var track: ForestTrack
 var bicycle: BicycleController
@@ -33,6 +34,8 @@ func setup(p_track: ForestTrack, p_bike: BicycleController, p_coins: CoinManager
 
 
 func start_new_race() -> void:
+	_countdown_id += 1
+	var my_id := _countdown_id
 	state = State.COUNTDOWN
 	elapsed_time = 0.0
 	_speed_sum = 0.0
@@ -42,19 +45,21 @@ func start_new_race() -> void:
 	coin_manager.reset_coins()
 	checkpoint_manager.reset_checkpoints()
 	AudioManager.set_gameplay_audio_active(true)
-	_run_countdown()
+	_run_countdown(my_id)
 
 
-func _run_countdown() -> void:
+func _run_countdown(my_id: int) -> void:
 	var steps := ["3", "2", "1"]
 	for s in steps:
-		if state != State.COUNTDOWN:
+		if my_id != _countdown_id or state != State.COUNTDOWN:
+			countdown_updated.emit("")
 			return
 		countdown_updated.emit(s)
 		AudioManager.play_sfx("countdown_tick", 0.0)
 		await get_tree().create_timer(0.95).timeout
 
-	if state != State.COUNTDOWN:
+	if my_id != _countdown_id or state != State.COUNTDOWN:
+		countdown_updated.emit("")
 		return
 	countdown_updated.emit("GO!")
 	AudioManager.play_sfx("countdown_go", 1.0)
@@ -62,7 +67,7 @@ func _run_countdown() -> void:
 	bicycle.set_controls_locked(false)
 	race_started.emit()
 	await get_tree().create_timer(0.85).timeout
-	if state == State.RACING:
+	if my_id == _countdown_id:
 		countdown_updated.emit("")
 
 

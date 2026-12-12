@@ -95,8 +95,8 @@ func _spawn_coins_along_track(track: ForestTrack) -> void:
 		var tangent: Vector3 = sample["tangent"]
 		var right := tangent.cross(Vector3.UP).normalized()
 
-		# Sinusoidal racing-line offset across the dirt road (-2.2m to +2.2m)
-		var lat := sin(float(i) * 0.65) * 2.1
+		# Sinusoidal racing-line offset across the dirt road (-1.9m to +1.9m)
+		var lat := sin(float(i) * 0.65) * 1.9
 		var world_xz := pos + right * lat
 		var snapped := track.snap_to_road_surface(world_xz, pos.y)
 		var base_y := snapped.y + 1.05
@@ -105,7 +105,7 @@ func _spawn_coins_along_track(track: ForestTrack) -> void:
 		area.name = "Coin_%02d" % i
 		area.position = Vector3(snapped.x, base_y, snapped.z)
 		area.collision_layer = 0
-		area.collision_mask = 1
+		area.collision_mask = 4
 		area.monitoring = true
 		area.monitorable = false
 

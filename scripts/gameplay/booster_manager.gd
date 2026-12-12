@@ -81,7 +81,7 @@ func _spawn_boosters(track: ForestTrack) -> void:
 		# Align strip tilt with road slope
 		zone.rotation.x = asin(clampf(tangent.y, -0.5, 0.5))
 		zone.collision_layer = 0
-		zone.collision_mask = 1
+		zone.collision_mask = 4
 		zone.monitoring = true
 		zone.monitorable = false
 
