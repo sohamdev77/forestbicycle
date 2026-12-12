@@ -1,0 +1,16 @@
+# Godot 4 cache & imports
+.godot/
+
+# Build outputs & keystores (never commit secrets or binaries)
+builds/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.idsig
+
+# OS & editor junk
+.DS_Store
+*.tmp
+*~
+
